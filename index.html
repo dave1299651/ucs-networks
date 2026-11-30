@@ -7,7 +7,149 @@
 <meta name="description" content="Internet con Starlink, soporte técnico, redes, ciberseguridad, desarrollo web, equipo de cómputo y domótica en Santiago Papasquiaro, Dgo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{overflow-x:clip;width:100%}
+section[id]{scroll-margin-top:80px}
+body{background:#080a0f;color:#e9eef5;font-family:'Space Grotesk',sans-serif;position:relative}
+#matrix{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;opacity:0.6;pointer-events:none}
+
+.navbar{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(8,10,15,0.8);border-bottom:1px solid rgba(255,255,255,0.08)}
+.nav-container{max-width:1200px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo-wrap{display:flex;align-items:center;gap:12px}
+.logo-wrap img{width:48px;height:48px;border-radius:12px;object-fit:cover}
+.logo-wrap span{font-weight:700;letter-spacing:1px}
+.navbar nav{display:flex;gap:22px;align-items:center}
+.navbar nav a{color:#aab3c2;text-decoration:none;font-size:14px}
+.navbar nav a.btn-nav{background:#fff;color:#000;padding:8px 16px;border-radius:20px;font-weight:600}
+
+.hero{max-width:1200px;margin:auto;padding:70px 20px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center}
+.badge{background:rgba(90,200,210,0.15);border:1px solid rgba(90,200,210,0.3);color:#5AC8D2;padding:6px 14px;border-radius:20px;font-size:12px;display:inline-block;margin-bottom:16px}
+.hero h1{font-size:56px;line-height:1.05;letter-spacing:-1.5px}
+.hero h1 span{background:linear-gradient(90deg,#FF9A44,#5AC8D2);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{margin:18px 0 26px;color:#aab3c2;font-size:18px;line-height:1.5}
+.hero-btns{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(90deg,#FF7A18,#FFB26B);color:#000;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;display:inline-block;transition:.3s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,122,24,0.3)}
+.speed-test{font-family:'JetBrains Mono',monospace;font-size:13px}
+.speed-test small{display:block;color:#5AC8D2}
+.hero-stats{display:flex;gap:28px;margin-top:36px;border-top:1px solid rgba(255,255,255,0.08);padding-top:18px}
+.hero-stats b{display:block;font-size:22px}
+.hero-stats span{font-size:12px;color:#7a8496}
+.hero-visual{position:relative}
+.ping-card{position:absolute;bottom:-18px;left:-12px;background:#11141d;border:1px solid rgba(90,200,210,0.3);padding:10px 16px;border-radius:12px;font-family:'JetBrains Mono',monospace;font-size:12px}
+.ping-bar{width:60px;height:4px;background:#5AC8D2;margin-top:6px;border-radius:2px;animation:ping 1.5s infinite}
+@keyframes ping{0%{width:10px}100%{width:60px}}
+
+.section{max-width:1200px;margin:auto;padding:80px 20px}
+.section-title{font-size:38px;text-align:center;margin-bottom:40px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:26px;position:relative;transition:.4s}
+.card:hover{transform:translateY(-6px);border-color:rgba(255,154,68,0.3)}
+.card h3{font-size:22px}
+.price{font-size:42px;font-weight:700;margin:10px 0}
+.price span{font-size:14px;color:#7a8496}
+.card ul{list-style:none;margin:16px 0;color:#aab3c2;font-size:14px;line-height:2}
+.popular{background:linear-gradient(180deg,rgba(255,122,24,0.12),rgba(255,255,255,0.03));border-color:#FF7A18}
+.pop-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#FF7A18;color:#000;font-size:11px;padding:4px 12px;border-radius:20px;font-weight:700}
+.btn-card{border:1px solid rgba(255,255,255,0.15);padding:12px;text-align:center;border-radius:10px;text-decoration:none;color:#fff;display:block;margin-top:10px}
+.btn-card.primary{background:#fff;color:#000;font-weight:700}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.dark{background:rgba(255,255,255,0.02);border-radius:24px;border:1px solid rgba(255,255,255,0.06)}
+.split img{width:100%;border-radius:20px}
+
+.footer{background:linear-gradient(135deg,#FF7A18 0%,#FF3D6B 35%,#7B61FF 70%,#00D1FF 100%);padding-top:2px;margin-top:80px;border-radius:24px 24px 0 0}
+.footer-top{background:#0d0f17;padding:40px max(20px,calc((100% - 1160px)/2));display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px;border-radius:22px 22px 0 0}
+.footer-logo img{width:64px;border-radius:14px}
+.footer h4{margin-bottom:10px}
+.footer p{color:#aab3c2;font-size:14px;line-height:1.6}
+.footer-bottom{background:#080a0f;text-align:center;padding:14px;color:#5a657a;font-size:12px}
+
+.whatsapp-float{position:fixed;bottom:22px;right:22px;background:#25D366;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(37,211,102,0.4);z-index:99;animation:float 2.5s infinite}
+.whatsapp-float svg{width:32px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .5s ease,border-color .3s}
+.js .reveal.active{opacity:1;transform:translateY(0)}
+.js .card.reveal.active:hover,.js .servicio.reveal.active:hover{transform:translateY(-6px)}
+
+/* Portada y cobertura */
+.hero-visual{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.location-badge{display:flex;align-items:center;gap:8px;background:rgba(90,200,210,0.15);border:1px solid rgba(90,200,210,0.4);padding:10px 18px;border-radius:30px;color:#5AC8D2;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;backdrop-filter:blur(10px)}
+.globo-giratorio{width:380px;height:380px;border-radius:50%;object-fit:cover;animation:flotar 4s ease-in-out infinite;box-shadow:0 0 60px rgba(90,200,210,0.5),0 0 90px rgba(0,255,120,0.25);border:2px solid rgba(90,200,210,0.3)}
+@keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.extra-images{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.extra-images img{width:100%;height:220px;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,0.1)}
+.extra-images span{font-size:10px;color:#5AC8D2;font-family:'JetBrains Mono',monospace;display:block;margin-top:6px}
+/* Modal Cobertura */
+.cobertura-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(5px)}
+.cobertura-modal.active{display:flex}
+.cobertura-box{background:#111a1e;border:1px solid rgba(90,200,210,0.3);padding:30px;border-radius:20px;max-width:420px;width:90%;text-align:left}
+.cobertura-box h3{color:#fff;font-family:'Space Grotesk';margin-bottom:10px}
+.cobertura-box p{color:#8a9da8;font-size:13px;margin-bottom:20px}
+.cobertura-box input{width:100%;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#fff;margin-bottom:12px;font-size:14px}
+.cobertura-box input::placeholder{color:#6a7d88}
+.cobertura-actions{display:flex;gap:10px;margin-top:10px}
+.btn-ubicacion{flex:1;padding:12px;border-radius:10px;border:1px solid #5AC8D2;background:transparent;color:#5AC8D2;font-weight:600;cursor:pointer}
+.btn-enviar-wa{flex:1;padding:12px;border-radius:10px;border:none;background:#25D366;color:#000;font-weight:700;cursor:pointer}
+.btn-cerrar{background:transparent;border:none;color:#888;margin-top:15px;cursor:pointer;font-size:12px;width:100%}
+.status-ubi{font-size:11px;color:#5AC8D2;margin-bottom:10px;font-family:'JetBrains Mono'}
+
+/* Botones */
+button.btn-primary{border:none;font-family:inherit;font-size:16px;cursor:pointer}
+.btn-outline{border:1px solid rgba(90,200,210,0.6);color:#5AC8D2;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none}
+.btn-outline:hover{background:rgba(90,200,210,0.12)}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:20px;padding:6px 12px;border-radius:10px;cursor:pointer}
+
+/* Servicios */
+.section-sub{text-align:center;color:#aab3c2;margin:-28px 0 40px}
+.servicios-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.servicio{display:flex;flex-direction:column;gap:14px;background:rgba(17,20,29,0.85);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:26px}
+.servicio:hover{border-color:#5AC8D2}
+.servicio-foto{height:170px;margin:-26px -26px 4px;overflow:hidden;border-radius:19px 19px 0 0;background:linear-gradient(135deg,rgba(90,200,210,0.25),rgba(123,97,255,0.25))}
+.servicio-foto img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.servicio:hover .servicio-foto img{transform:scale(1.06)}
+@media(min-width:901px){
+.servicio.destacado{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);align-content:stretch;column-gap:30px}
+.servicio.destacado .servicio-foto{grid-row:1/-1;height:100%;min-height:280px;margin:-26px 0 -26px -26px;border-radius:19px 0 0 19px}
+.servicio.destacado h3,.servicio.destacado ul,.servicio.destacado a{grid-column:2}
+}
+.servicio h3{font-size:20px;line-height:1.25}
+.servicio ul{padding-left:18px;color:#aab3c2;font-size:14px;line-height:1.7;flex:1}
+.servicio li::marker{color:#5AC8D2}
+.servicio a{color:#FFB26B;font-weight:700;font-size:14px;text-decoration:none}
+.servicio.destacado{grid-column:1/-1;background:linear-gradient(135deg,rgba(255,122,24,0.25),rgba(123,97,255,0.25));border-color:#FF7A18}
+.nosotros{text-align:center}
+.nosotros p{max-width:700px;margin:auto;color:#aab3c2;line-height:1.7}
+
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;padding-top:40px}
+.hero h1{font-size:38px}
+.cards,.split,.footer-top,.extra-images{grid-template-columns:1fr}
+.servicios-grid{grid-template-columns:repeat(2,1fr)}
+.globo-giratorio{width:260px;height:260px}
+.section{padding:56px 20px}
+.menu-btn{display:block}
+.navbar nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:20px;background:#080a0f;border-bottom:1px solid rgba(255,255,255,0.1)}
+.navbar nav.abierto{display:flex}
+}
+@media(max-width:600px){
+.servicios-grid{grid-template-columns:1fr}
+.cobertura-actions{flex-direction:column}
+.hero-stats{gap:16px}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;scroll-behavior:auto!important}
+}
+
+/* Sección de cobertura */
+#cobertura{padding:48px 32px}
+.split h2{font-size:32px}
+.split p{color:#aab3c2;line-height:1.6;margin:14px 0 24px}
+
+</style>
 </head>
 <body>
 
@@ -66,43 +208,43 @@
   <p class="section-sub reveal">Tecnología para tu hogar y tu negocio, además de tu internet.</p>
   <div class="servicios-grid">
     <article class="servicio reveal">
-      <span class="servicio-icono" aria-hidden="true">🛠️</span>
+      <div class="servicio-foto"><img src="https://images.pexels.com/photos/2136243/pexels-photo-2136243.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Técnico reparando una laptop" loading="lazy" onerror="this.remove()"></div>
       <h3>Soporte técnico y mantenimiento</h3>
       <ul><li>Diagnóstico y solución de fallas</li><li>Mantenimiento preventivo y correctivo de computadoras e impresoras</li><li>Instalación, configuración y actualización de software</li></ul>
       <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20informes%20sobre%20Soporte%20t%C3%A9cnico%20y%20mantenimiento" target="_blank" rel="noopener">Pedir informes →</a>
     </article>
     <article class="servicio reveal">
-      <span class="servicio-icono" aria-hidden="true">🌐</span>
+      <div class="servicio-foto"><img src="https://images.pexels.com/photos/442150/pexels-photo-442150.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Ingeniero conectando cables en un servidor" loading="lazy" onerror="this.remove()"></div>
       <h3>Redes, internet e infraestructura</h3>
       <ul><li>Configuración y revisión de redes</li><li>Solución de problemas de conectividad</li><li>Apoyo técnico para equipos y servicios de internet en oficinas y sucursales</li></ul>
       <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20informes%20sobre%20Redes%2C%20internet%20e%20infraestructura" target="_blank" rel="noopener">Pedir informes →</a>
     </article>
     <article class="servicio reveal">
-      <span class="servicio-icono" aria-hidden="true">🖥️</span>
+      <div class="servicio-foto"><img src="https://images.pexels.com/photos/12935074/pexels-photo-12935074.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Uso de un sistema de punto de venta" loading="lazy" onerror="this.remove()"></div>
       <h3>Sistemas y continuidad operativa</h3>
       <ul><li>Asistencia técnica a usuarios</li><li>Revisión y seguimiento de incidencias en sistemas de ventas e inventarios</li><li>Apoyo en la operación de equipos y programas</li></ul>
       <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20informes%20sobre%20Sistemas%20y%20continuidad%20operativa" target="_blank" rel="noopener">Pedir informes →</a>
     </article>
     <article class="servicio reveal">
-      <span class="servicio-icono" aria-hidden="true">🔒</span>
+      <div class="servicio-foto"><img src="https://images.pexels.com/photos/5483248/pexels-photo-5483248.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Laptop con tema de ciberseguridad" loading="lazy" onerror="this.remove()"></div>
       <h3>Ciberseguridad y capacitación</h3>
       <ul><li>Orientación en buenas prácticas de seguridad digital</li><li>Prevención de fraudes y riesgos comunes</li><li>Capacitación al personal sobre contraseñas, correo, navegación segura y protección de información</li></ul>
       <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20informes%20sobre%20Ciberseguridad%20y%20capacitaci%C3%B3n" target="_blank" rel="noopener">Pedir informes →</a>
     </article>
     <article class="servicio reveal">
-      <span class="servicio-icono" aria-hidden="true">💻</span>
+      <div class="servicio-foto"><img src="https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Persona programando en una laptop" loading="lazy" onerror="this.remove()"></div>
       <h3>Desarrollo web y presencia digital</h3>
       <ul><li>Diseño y desarrollo de páginas web empresariales</li><li>Presentación de servicios, productos, ubicación y medios de contacto</li><li>Fortalecimiento de la presencia digital de tu negocio</li></ul>
       <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20informes%20sobre%20Desarrollo%20web%20y%20presencia%20digital" target="_blank" rel="noopener">Pedir informes →</a>
     </article>
     <article class="servicio reveal">
-      <span class="servicio-icono" aria-hidden="true">📦</span>
+      <div class="servicio-foto"><img src="https://images.pexels.com/photos/12786602/pexels-photo-12786602.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Teclado y mouse de computadora" loading="lazy" onerror="this.remove()"></div>
       <h3>Venta y suministro de equipo</h3>
       <ul><li>Comercialización y suministro de equipos de cómputo y accesorios</li><li>Opciones según los requerimientos y presupuesto de cada cliente</li></ul>
       <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20informes%20sobre%20Venta%20y%20suministro%20de%20equipo" target="_blank" rel="noopener">Pedir informes →</a>
     </article>
     <article class="servicio destacado reveal">
-      <span class="servicio-icono" aria-hidden="true">🏠</span>
+      <div class="servicio-foto"><img src="https://images.pexels.com/photos/16859997/pexels-photo-16859997.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Dispositivos para casa inteligente" loading="lazy" onerror="this.remove()"></div>
       <h3>Domótica: hacemos tu casa inteligente</h3>
       <ul><li>Control de luces y contactos desde tu celular</li><li>Cámaras, sensores y accesos conectados</li><li>Asistentes de voz y rutinas automáticas</li></ul>
       <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20informes%20sobre%20Dom%C3%B3tica%3A%20hacemos%20tu%20casa%20inteligente" target="_blank" rel="noopener">Pedir informes →</a>
