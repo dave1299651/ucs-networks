@@ -149,6 +149,16 @@ button.btn-primary{border:none;font-family:inherit;font-size:16px;cursor:pointer
 .split h2{font-size:32px}
 .split p{color:#aab3c2;line-height:1.6;margin:14px 0 24px}
 
+/* Portada centrada */
+.hero{grid-template-columns:minmax(0,900px);justify-content:center;text-align:center}
+.hero h1 span{display:inline-block}
+.hero h1 small{display:block;font-size:0.55em;line-height:1.2;letter-spacing:-0.5px;margin-top:12px}
+.hero-btns,.hero-stats{justify-content:center}
+.extra-images{align-items:center}
+.extra-images .globo-giratorio{width:220px;height:220px;border-radius:50%;margin:12px auto}
+.extra-images .location-badge{width:max-content;max-width:100%;margin:8px auto 0}
+.extra-images .location-badge span{display:inline;font-size:13px;margin:0}
+.nosotros p+p{margin-top:14px}
 </style>
 </head>
 <body>
@@ -166,7 +176,7 @@ button.btn-primary{border:none;font-family:inherit;font-size:16px;cursor:pointer
       <a href="#servicios">Servicios</a>
       <a href="#planes">Planes</a>
       <a href="#cobertura">Cobertura</a>
-      <a href="#nosotros">Nosotros</a>
+      <a href="#nosotros">Quiénes Somos</a>
       <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20contratar%20un%20servicio" class="btn-nav">Contratar</a>
     </nav>
   </div>
@@ -174,9 +184,9 @@ button.btn-primary{border:none;font-family:inherit;font-size:16px;cursor:pointer
 
 <section class="hero">
   <div class="hero-content">
-    <div class="badge">★ Potenciado por STARLINK</div>
-    <h1>Internet que <span>no te deja</span> a medias</h1>
-    <p>En UCS NETWORKS conectamos tu hogar y negocio con Starlink, el mejor internet satelital. Instalación en 24hrs, Plan Síncrono desde $299/mes + instalación según zona.</p>
+    <div class="badge">★ Potenciando tu tecnología con lo mejor de nuestros equipos</div>
+    <h1><span>UCS NETWORKS</span><small>Soluciones Tecnológicas para tu Hogar y tu Negocio</small></h1>
+    <p>Conectamos, protegemos y automatizamos tu espacio con tecnología de última generación. Internet de alta velocidad, redes, domótica y seguridad, todo en un solo lugar.</p>
     <div class="hero-btns">
       <a href="https://wa.me/526771192514?text=Hola,%20quiero%20informes%20de%20internet%20UCS%20NETWORKS" class="btn-primary">Ver planes por WhatsApp</a>
       <a href="#servicios" class="btn-outline">Ver servicios</a>
@@ -184,7 +194,13 @@ button.btn-primary{border:none;font-family:inherit;font-size:16px;cursor:pointer
     </div>
 
     <div class="extra-images">
-      <div><img src="starlink.png" alt="Antena Starlink"><span>▲ ANTENA STARLINK RECTANGULAR</span></div>
+      <div class="hero-visual">
+        <img src="globo.png" alt="globo terraqueo" class="globo-giratorio">
+        <div class="location-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#5AC8D2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      Conectamos Santiago Papasquiaro
+    </div>
+      </div>
       <div><img src="familia.png" alt="Familia conectada"><span>▲ FAMILIA CONECTADA</span></div>
     </div>
 
@@ -193,13 +209,6 @@ button.btn-primary{border:none;font-family:inherit;font-size:16px;cursor:pointer
       <div><b>99.8%</b><span>Uptime garantizado</span></div>
       <div><b>24/7</b><span>Soporte técnico</span></div>
     </div>
-  </div>
-  <div class="hero-visual">
-    <div class="location-badge">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="#5AC8D2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-      Conectamos Santiago Papasquiaro
-    </div>
-    <img src="globo.png" alt="globo terraqueo" class="globo-giratorio">
   </div>
 </section>
 
@@ -292,8 +301,10 @@ button.btn-primary{border:none;font-family:inherit;font-size:16px;cursor:pointer
 </section>
 
 <section id="nosotros" class="section nosotros reveal">
-  <h2 class="section-title">Nosotros</h2>
-  <p>En UCS NETWORKS conectamos hogares y negocios en Santiago Papasquiaro y alrededores. Te acompañamos con internet, soporte técnico, redes, seguridad digital y soluciones para tu casa inteligente.</p>
+  <h2 class="section-title">Quiénes Somos</h2>
+  <p>En UCS NETWORKS somos una empresa dedicada a brindar soluciones tecnológicas integrales.</p>
+  <p>Ayudamos a hogares y negocios a estar siempre conectados, seguros y a la vanguardia con servicios de Internet de alta velocidad, instalación de redes, ciberseguridad, cámaras de seguridad, domótica y soporte técnico.</p>
+  <p><strong>Nuestra misión es simple: que la tecnología trabaje para ti, sin complicaciones.</strong></p>
 </section>
 
 <!-- MODAL COBERTURA -->
