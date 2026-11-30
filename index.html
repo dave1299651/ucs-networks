@@ -3,76 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UCS NETWORKS - Internet de Alta Velocidad</title>
+<title>UCS NETWORKS - Internet, soporte técnico, redes y domótica</title>
+<meta name="description" content="Internet con Starlink, soporte técnico, redes, ciberseguridad, desarrollo web, equipo de cómputo y domótica en Santiago Papasquiaro, Dgo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#060a0d;color:#e2e8f0;font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
-#matrix{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;opacity:0.32}
-.navbar{position:sticky;top:0;z-index:100;background:rgba(6,10,13,0.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,255,120,0.15);padding:14px 5%}
-.nav-container{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto}
-.logo-wrap{display:flex;align-items:center;gap:10px;font-weight:700}
-.logo-wrap img{width:42px;height:42px;border-radius:10px}
-.logo-wrap span{color:#fff;font-size:18px}
-nav{display:flex;gap:22px;align-items:center}
-nav a{text-decoration:none;color:#94a3b8;font-size:14px}
-.btn-nav{background:#fff;color:#000;padding:8px 18px;border-radius:20px;font-weight:600}
-.hero{max-width:1200px;margin:0 auto;padding:40px 5% 20px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:30px;align-items:center}
-.badge{display:inline-block;border:1px solid rgba(0,255,120,0.35);background:rgba(0,255,120,0.08);color:#5ee9a8;padding:6px 14px;border-radius:20px;font-size:12px;margin-bottom:18px}
-.hero h1{font-size:52px;line-height:0.95;font-weight:700;color:#fff;margin-bottom:16px}
-.hero h1 span{background:linear-gradient(90deg,#ffb86a,#5ee9a8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#94a3b8;font-size:17px;line-height:1.5;margin-bottom:22px;max-width:520px}
-.btn-primary{display:inline-block;background:#00ff88;color:#000;padding:14px 24px;border-radius:30px;font-weight:700;text-decoration:none}
-.hero-visual{position:relative}
-.location-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(0,0,0,0.75);border:1px solid rgba(0,255,120,0.3);padding:8px 16px;border-radius:20px;display:flex;align-items:center;gap:6px;color:#5ee9a8;font-weight:700;font-size:14px;white-space:nowrap;backdrop-filter:blur(10px)}
-.location-tag svg{width:18px;height:18px;fill:#ff4d4d}
-.hero-visual img{width:100%;border-radius:24px;border:1px solid rgba(255,255,255,0.08);box-shadow:0 0 80px rgba(0,255,120,0.15)}
-.hero-stats{display:flex;gap:30px;margin-top:28px;border-top:1px solid rgba(255,255,255,0.08);padding-top:20px}
-.hero-stats b{display:block;color:#fff;font-size:20px}
-.hero-stats span{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:1px}
-.section{max-width:1200px;margin:0 auto;padding:60px 5%}
-.section-title{text-align:center;font-size:36px;margin-bottom:12px;color:#fff}
-.section-sub{text-align:center;color:#64748b;margin-bottom:35px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:60px}
-.gallery img{width:100%;height:260px;object-fit:cover;border-radius:18px;border:1px solid rgba(255,255,255,0.08)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:24px;position:relative}
-.card.popular{border-color:rgba(0,255,120,0.4);transform:scale(1.05);background:linear-gradient(180deg,rgba(0,255,120,0.08),rgba(255,255,255,0.03))}
-.pop-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#00ff88;color:#000;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px}
-.price{font-size:32px;font-weight:700;color:#fff;margin:12px 0}
-.price span{font-size:14px;color:#94a3b8}
-.card ul{list-style:none;margin:16px 0;color:#94a3b8;font-size:14px;line-height:1.9}
-.btn-card{display:block;text-align:center;border:1px solid rgba(255,255,255,0.15);padding:12px;border-radius:12px;text-decoration:none;color:#fff;font-weight:600;margin-top:12px}
-.btn-card.primary{background:#fff;color:#000}
-.dark{background:rgba(255,255,255,0.02);border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
-.split h2{font-size:32px;color:#fff;margin-bottom:12px}
-.split img{width:100%;border-radius:18px}
-.footer{background:#05080a;padding:40px 5%;border-top:1px solid rgba(255,255,255,0.06)}
-.footer-top{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}
-.footer-logo img{width:40px;border-radius:8px}
-.footer-bottom{text-align:center;margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.06);font-size:12px;color:#475569}
-.whatsapp-float{position:fixed;bottom:22px;right:22px;background:#25D366;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,211,102,0.4);z-index:999}
-.whatsapp-float svg{width:32px;height:32px}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.split{grid-template-columns:1fr}.card.popular{transform:none}.hero h1{font-size:38px}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="matrix"></canvas>
+
+<canvas id="matrix" aria-hidden="true"></canvas>
 
 <header class="navbar">
   <div class="nav-container">
-    <div class="logo-wrap"><img src="logo.png" alt="UCS"><span>UCS NETWORKS</span></div>
-    <nav><a href="#planes">Planes</a><a href="#cobertura">Cobertura</a><a href="https://wa.me/526771192514" class="btn-nav">Contratar</a></nav>
+    <div class="logo-wrap">
+      <img src="logo.png" alt="UCS Networks Logo">
+      <span>UCS NETWORKS</span>
+    </div>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav id="menu">
+      <a href="#servicios">Servicios</a>
+      <a href="#planes">Planes</a>
+      <a href="#cobertura">Cobertura</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20contratar%20un%20servicio" class="btn-nav">Contratar</a>
+    </nav>
   </div>
 </header>
 
 <section class="hero">
   <div class="hero-content">
     <div class="badge">★ Potenciado por STARLINK</div>
-    <h1>Internet rapido, <span>confiable y estable</span></h1>
-    <p>En UCS NETWORKS conectamos tu hogar y negocio con internet de alta velocidad, instalación en 24hrs y soporte local en Santiago Papasquiaro.</p>
-    <a href="https://wa.me/526771192514?text=Hola,%20quiero%20informes%20UCS%20NETWORKS" class="btn-primary">Ver planes por WhatsApp</a>
+    <h1>Internet que <span>no te deja</span> a medias</h1>
+    <p>En UCS NETWORKS conectamos tu hogar y negocio con Starlink, el mejor internet satelital. Instalación en 24hrs, Plan Síncrono desde $299/mes + instalación según zona.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/526771192514?text=Hola,%20quiero%20informes%20de%20internet%20UCS%20NETWORKS" class="btn-primary">Ver planes por WhatsApp</a>
+      <a href="#servicios" class="btn-outline">Ver servicios</a>
+      <div class="speed-test">PLAN SÍNCRONO <small>desde $299/mes</small></div>
+    </div>
+
+    <div class="extra-images">
+      <div><img src="starlink.png" alt="Antena Starlink"><span>▲ ANTENA STARLINK RECTANGULAR</span></div>
+      <div><img src="familia.png" alt="Familia conectada"><span>▲ FAMILIA CONECTADA</span></div>
+    </div>
+
     <div class="hero-stats">
       <div><b>1,200+</b><span>Clientes conectados</span></div>
       <div><b>99.8%</b><span>Uptime garantizado</span></div>
@@ -80,84 +53,228 @@ nav a{text-decoration:none;color:#94a3b8;font-size:14px}
     </div>
   </div>
   <div class="hero-visual">
-    <div class="location-tag">
-      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-      ¡¡Conectamos Santiago Papasquiaro!!
+    <div class="location-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#5AC8D2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      Conectamos Santiago Papasquiaro
     </div>
-    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop" alt="Globo terraqueo">
+    <img src="globo.png" alt="globo terraqueo" class="globo-giratorio">
   </div>
 </section>
 
-<section class="section">
-  <h2 class="section-title">Así conectamos a tu familia</h2>
-  <p class="section-sub">Instalaciones reales de Starlink en Santiago Papasquiaro</p>
-  <div class="gallery">
-    <img src="https://images.unsplash.com/photo-1544725121-be3bf52e2dc8?q=80&w=600&auto=format&fit=crop" alt="Antena Starlink instalada">
-    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600&auto=format&fit=crop" alt="Familia conectada en casa">
-    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=600&auto=format&fit=crop" alt="Rack de equipos">
+<section id="servicios" class="section">
+  <h2 class="section-title reveal">Nuestros servicios</h2>
+  <p class="section-sub reveal">Tecnología para tu hogar y tu negocio, además de tu internet.</p>
+  <div class="servicios-grid">
+    <article class="servicio reveal">
+      <span class="servicio-icono" aria-hidden="true">🛠️</span>
+      <h3>Soporte técnico y mantenimiento</h3>
+      <ul><li>Diagnóstico y solución de fallas</li><li>Mantenimiento preventivo y correctivo de computadoras e impresoras</li><li>Instalación, configuración y actualización de software</li></ul>
+      <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20informes%20sobre%20Soporte%20t%C3%A9cnico%20y%20mantenimiento" target="_blank" rel="noopener">Pedir informes →</a>
+    </article>
+    <article class="servicio reveal">
+      <span class="servicio-icono" aria-hidden="true">🌐</span>
+      <h3>Redes, internet e infraestructura</h3>
+      <ul><li>Configuración y revisión de redes</li><li>Solución de problemas de conectividad</li><li>Apoyo técnico para equipos y servicios de internet en oficinas y sucursales</li></ul>
+      <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20informes%20sobre%20Redes%2C%20internet%20e%20infraestructura" target="_blank" rel="noopener">Pedir informes →</a>
+    </article>
+    <article class="servicio reveal">
+      <span class="servicio-icono" aria-hidden="true">🖥️</span>
+      <h3>Sistemas y continuidad operativa</h3>
+      <ul><li>Asistencia técnica a usuarios</li><li>Revisión y seguimiento de incidencias en sistemas de ventas e inventarios</li><li>Apoyo en la operación de equipos y programas</li></ul>
+      <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20informes%20sobre%20Sistemas%20y%20continuidad%20operativa" target="_blank" rel="noopener">Pedir informes →</a>
+    </article>
+    <article class="servicio reveal">
+      <span class="servicio-icono" aria-hidden="true">🔒</span>
+      <h3>Ciberseguridad y capacitación</h3>
+      <ul><li>Orientación en buenas prácticas de seguridad digital</li><li>Prevención de fraudes y riesgos comunes</li><li>Capacitación al personal sobre contraseñas, correo, navegación segura y protección de información</li></ul>
+      <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20informes%20sobre%20Ciberseguridad%20y%20capacitaci%C3%B3n" target="_blank" rel="noopener">Pedir informes →</a>
+    </article>
+    <article class="servicio reveal">
+      <span class="servicio-icono" aria-hidden="true">💻</span>
+      <h3>Desarrollo web y presencia digital</h3>
+      <ul><li>Diseño y desarrollo de páginas web empresariales</li><li>Presentación de servicios, productos, ubicación y medios de contacto</li><li>Fortalecimiento de la presencia digital de tu negocio</li></ul>
+      <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20informes%20sobre%20Desarrollo%20web%20y%20presencia%20digital" target="_blank" rel="noopener">Pedir informes →</a>
+    </article>
+    <article class="servicio reveal">
+      <span class="servicio-icono" aria-hidden="true">📦</span>
+      <h3>Venta y suministro de equipo</h3>
+      <ul><li>Comercialización y suministro de equipos de cómputo y accesorios</li><li>Opciones según los requerimientos y presupuesto de cada cliente</li></ul>
+      <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20informes%20sobre%20Venta%20y%20suministro%20de%20equipo" target="_blank" rel="noopener">Pedir informes →</a>
+    </article>
+    <article class="servicio destacado reveal">
+      <span class="servicio-icono" aria-hidden="true">🏠</span>
+      <h3>Domótica: hacemos tu casa inteligente</h3>
+      <ul><li>Control de luces y contactos desde tu celular</li><li>Cámaras, sensores y accesos conectados</li><li>Asistentes de voz y rutinas automáticas</li></ul>
+      <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20informes%20sobre%20Dom%C3%B3tica%3A%20hacemos%20tu%20casa%20inteligente" target="_blank" rel="noopener">Pedir informes →</a>
+    </article>
   </div>
+</section>
 
-  <div id="planes">
-    <h2 class="section-title">Planes para todos</h2>
-    <p class="section-sub">Todos nuestros planes son asimétricos y estables</p>
-    <div class="cards">
-      <div class="card">
-        <h3>Básico</h3>
-        <div class="price">$299<span>/mes</span></div>
-        <p>Conexión Asimétrica</p>
-        <ul><li>✓ Ideal para hogar</li><li>✓ Streaming sin pausas</li><li>✓ Soporte por WhatsApp</li></ul>
-        <a href="https://wa.me/526771192514" class="btn-card">Lo quiero</a>
-      </div>
-      <div class="card popular">
-        <div class="pop-badge">MÁS POPULAR</div>
-        <h3>Hogar Plus</h3>
-        <div class="price">$449<span>/mes</span></div>
-        <p>Conexión Asimétrica</p>
-        <ul><li>✓ Para toda la familia</li><li>✓ Ideal para trabajo y clases</li><li>✓ Router incluido</li></ul>
-        <a href="https://wa.me/526771192514" class="btn-card primary">Contratar ahora</a>
-      </div>
-      <div class="card">
-        <h3>Pro Business</h3>
-        <div class="price">$799<span>/mes</span></div>
-        <p>Conexión Asimétrica</p>
-        <ul><li>✓ Para negocios y oficinas</li><li>✓ Conexión prioritaria</li><li>✓ Atención prioritaria 24/7</li></ul>
-        <a href="https://wa.me/526771192514" class="btn-card">Lo quiero</a>
-      </div>
+<section id="planes" class="section">
+  <h2 class="section-title reveal">Planes para todos - Síncronos</h2>
+  <div class="cards">
+    <div class="card reveal">
+      <h3>Básico</h3>
+      <div class="price">$299<span>/mes</span></div>
+      <p>Plan Síncrono - Starlink</p>
+      <ul><li>✓ Ideal para 3-4 dispositivos</li><li>✓ Plan Síncrono</li><li>✓ Streaming HD</li><li>✓ Soporte WhatsApp</li><li>✓ + instalación según zona</li></ul>
+      <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20el%20plan%20B%C3%A1sico" class="btn-card">Lo quiero</a>
+    </div>
+    <div class="card popular reveal">
+      <div class="pop-badge">MÁS POPULAR</div>
+      <h3>Hogar Plus</h3>
+      <div class="price">$449<span>/mes</span></div>
+      <p>Plan Síncrono - Starlink</p>
+      <ul><li>✓ Plan Síncrono</li><li>✓ Ideal para hogar</li><li>✓ Gaming y 4K</li><li>✓ Router WiFi 6 incluido</li></ul>
+      <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20el%20plan%20Hogar%20Plus" class="btn-card primary">Contratar ahora</a>
+    </div>
+    <div class="card reveal">
+      <h3>Pro Business</h3>
+      <div class="price">$799<span>/mes</span></div>
+      <p>Plan Síncrono - Starlink</p>
+      <ul><li>✓ Plan Síncrono</li><li>✓ Negocios y oficinas</li><li>✓ Atención prioritaria</li></ul>
+      <a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS%2C%20quiero%20el%20plan%20Pro%20Business" class="btn-card">Lo quiero</a>
     </div>
   </div>
 </section>
 
-<section id="cobertura" class="section dark">
+<section id="cobertura" class="section dark reveal">
   <div class="split">
     <div>
       <h2>¿Llega a mi colonia?</h2>
-      <p>Estamos expandiendo nuestra red cada semana en Santiago Papasquiaro. Mándanos tu ubicación y te decimos en 5 minutos si hay cobertura.</p>
-      <a href="https://wa.me/526771192514?text=Hola,%20quiero%20verificar%20cobertura" class="btn-primary">Verificar cobertura</a>
+      <p>Estamos en Santiago Papasquiaro y alrededores con Starlink. Mándanos tu nombre y tu ubicación y te decimos en 5 minutos si hay cobertura.</p>
+      <button type="button" onclick="abrirCobertura()" class="btn-primary">Verificar cobertura</button>
     </div>
-    <img src="https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?q=80&w=600&auto=format&fit=crop" alt="Cobertura">
+    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=600&auto=format&fit=crop" alt="Equipo de redes">
   </div>
 </section>
 
+<section id="nosotros" class="section nosotros reveal">
+  <h2 class="section-title">Nosotros</h2>
+  <p>En UCS NETWORKS conectamos hogares y negocios en Santiago Papasquiaro y alrededores. Te acompañamos con internet, soporte técnico, redes, seguridad digital y soluciones para tu casa inteligente.</p>
+</section>
+
+<!-- MODAL COBERTURA -->
+<div id="modalCobertura" class="cobertura-modal">
+  <div class="cobertura-box" role="dialog" aria-modal="true" aria-label="Verificar cobertura">
+    <h3>Verificar Cobertura</h3>
+    <p>Ingresa tu nombre y comparte tu ubicación para verificar si llegamos a tu domicilio en Santiago Papasquiaro.</p>
+    <input type="text" id="nombreCliente" placeholder="Tu nombre completo" aria-label="Tu nombre completo" autocomplete="name">
+    <div id="statusUbi" class="status-ubi">Ubicación no obtenida aún</div>
+    <div class="cobertura-actions">
+      <button class="btn-ubicacion" onclick="obtenerUbicacion()">📍 Obtener mi ubicación</button>
+      <button class="btn-enviar-wa" onclick="enviarWhatsApp()">Enviar por WhatsApp</button>
+    </div>
+    <button class="btn-cerrar" onclick="cerrarCobertura()">Cerrar</button>
+  </div>
+</div>
+
 <footer class="footer">
   <div class="footer-top">
-    <div class="footer-logo"><img src="logo.png" alt="UCS"><h3>UCS NETWORKS</h3><p>Internet de alta velocidad, hecho en México.</p></div>
-    <div><h4>Contacto</h4><p>WhatsApp: 677 119 2514<br>Lun - Dom 8am - 10pm<br>Instalaciones en 24hrs</p></div>
-    <div><h4>Servicios</h4><p>Internet Residencial<br>Internet Empresarial<br>Soporte Técnico</p></div>
+    <div class="footer-logo">
+      <img src="logo.png" alt="UCS">
+      <h3>UCS NETWORKS</h3>
+      <p>Internet por Starlink y soluciones tecnológicas, hecho en México.</p>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <p>WhatsApp: 677 119 2514<br>Horario: Lun - Dom 8am - 10pm<br>Plan Síncrono $299 + instalación según zona<br>Santiago Papasquiaro, Dgo.</p>
+    </div>
+    <div>
+      <h4>Servicios</h4>
+      <p>Internet residencial y empresarial<br>Soporte técnico y mantenimiento<br>Redes e infraestructura<br>Sistemas y continuidad operativa<br>Ciberseguridad y capacitación<br>Desarrollo web<br>Venta de equipo de cómputo<br>Domótica</p>
+    </div>
   </div>
-  <div class="footer-bottom">© 2026 UCS NETWORKS - Santiago Papasquiaro</div>
+  <div class="footer-bottom">
+    <p>© 2026 UCS NETWORKS - Todos los derechos reservados.</p>
+  </div>
 </footer>
 
-<a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS" class="whatsapp-float" target="_blank">
-<svg viewBox="0 0 24 24" fill="white"><path d="M19.05 4.93A9.88 9.88 0 0 0 12.03 2C6.57 2 2.12 6.45 2.12 11.91c0 1.74.46 3.45 1.32 4.95L2 22l5.26-1.38a9.85 9.85 0 0 0 4.77 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7zM12.04 20.15a8.13 8.13 0 0 1-4.15-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.27-4.39c0-4.53 3.68-8.21 8.22-8.21 2.2 0 4.26.86 5.82 2.42a8.19 8.19 0 0 1 2.41 5.79c0 4.53-3.69 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.73-1.7-.81-.23-.09-.4-.12-.57.12-.17.25-.66.81-.81.98-.15.17-.3.19-.55.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.57-1.38-.78-1.89-.21-.5-.42-.43-.57-.44h-.49c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.02 2.57.12.17 1.75 2.67 4.24 3.75.59.26 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+<a href="https://wa.me/526771192514?text=Hola%20UCS%20NETWORKS,%20quiero%20informes" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M19.05 4.93A9.88 9.88 0 0 0 12.03 2C6.57 2 2.12 6.45 2.12 11.91c0 1.74.46 3.45 1.32 4.95L2 22l5.26-1.38a9.85 9.85 0 0 0 4.77 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7zM12.04 20.15a8.13 8.13 0 0 1-4.15-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.27-4.39c0-4.53 3.68-8.21 8.22-8.21 2.2 0 4.26.86 5.82 2.42a8.19 8.19 0 0 1 2.41 5.79c0 4.53-3.69 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.73-1.7-.81-.23-.09-.4-.12-.57.12-.17.25-.66.81-.81.98-.15.17-.3.19-.55.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.57-1.38-.78-1.89-.21-.5-.42-.43-.57-.44h-.49c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.02 2.57.12.17 1.75 2.67 4.24 3.75.59.26 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
 </a>
 
 <script>
-const c=document.getElementById('matrix');const ctx=c.getContext('2d');let w,h,cols,ypos;
-function resize(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;cols=Math.floor(w/20);ypos=Array(cols).fill(0)}
-window.addEventListener('resize',resize);resize();
+let latitud = null;
+let longitud = null;
+
+function abrirCobertura(){
+  document.getElementById('modalCobertura').classList.add('active');
+}
+function cerrarCobertura(){
+  document.getElementById('modalCobertura').classList.remove('active');
+}
+function obtenerUbicacion(){
+  const status = document.getElementById('statusUbi');
+  if(!navigator.geolocation){
+    status.textContent = "Tu navegador no soporta geolocalización";
+    return;
+  }
+  status.textContent = "Solicitando permiso de ubicación...";
+  navigator.geolocation.getCurrentPosition(
+    (pos)=>{
+      latitud = pos.coords.latitude;
+      longitud = pos.coords.longitude;
+      status.textContent = "✅ Ubicación obtenida: " + latitud.toFixed(5) + ", " + longitud.toFixed(5);
+    },
+    (err)=>{
+      status.textContent = "❌ No se pudo obtener ubicación: " + err.message;
+    }
+  );
+}
+function enviarWhatsApp(){
+  const nombre = document.getElementById('nombreCliente').value.trim();
+  if(!nombre){
+    alert("Por favor escribe tu nombre completo");
+    return;
+  }
+  let mensaje = `Hola UCS NETWORKS, soy ${nombre}.\n¿Tengo cobertura en mi casa?\n\n`;
+  if(latitud === null){
+    mensaje += "En un momento les comparto mi ubicación.";
+  } else {
+    mensaje += `📍 Mi ubicación:\nhttps://www.google.com/maps?q=${latitud},${longitud}`;
+  }
+  const url = `https://wa.me/526771192514?text=${encodeURIComponent(mensaje)}`;
+  window.open(url, '_blank');
+  cerrarCobertura();
+}
+
+// Cerrar ventana con Esc o tocando fuera
+document.addEventListener('keydown', e => { if(e.key === 'Escape') cerrarCobertura(); });
+document.getElementById('modalCobertura').addEventListener('click', e => { if(e.target === e.currentTarget) cerrarCobertura(); });
+
+// Menú en celular
+const menuBtn = document.querySelector('.menu-btn');
+const menu = document.getElementById('menu');
+menuBtn.addEventListener('click', () => {
+  menuBtn.setAttribute('aria-expanded', menu.classList.toggle('abierto'));
+});
+menu.addEventListener('click', e => {
+  if(e.target.tagName === 'A'){ menu.classList.remove('abierto'); menuBtn.setAttribute('aria-expanded', false); }
+});
+
+// Matrix y reveal
+const c = document.getElementById('matrix');
+const ctx = c.getContext('2d');
+let w, h, cols, ypos;
+function resize(){ w=c.width=window.innerWidth; h=c.height=window.innerHeight; cols=Math.floor(w/20); ypos=Array(cols).fill(0); }
+window.addEventListener('resize', resize); resize();
 const chars="010101 UCSNETWORKS>".split("");
-function draw(){ctx.fillStyle="rgba(8,10,15,0.15)";ctx.fillRect(0,0,w,h);ctx.fillStyle="rgba(0,255,120,0.18)";ctx.font="14px JetBrains Mono";ypos.forEach((y,i)=>{ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*20,y);if(y>h&&Math.random()>0.975)ypos[i]=0;else ypos[i]=y+20})}
-setInterval(draw,50);
+function draw(){
+  ctx.fillStyle="rgba(8,10,15,0.15)"; ctx.fillRect(0,0,w,h);
+  ctx.fillStyle="rgba(0,255,120,0.18)"; ctx.font="14px JetBrains Mono";
+  ypos.forEach((y,ind)=>{
+    const text=chars[Math.floor(Math.random()*chars.length)];
+    ctx.fillText(text, ind*20, y);
+    if(y>h && Math.random()>0.975) ypos[ind]=0; else ypos[ind]=y+20;
+  });
+}
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(draw, 50);
+document.documentElement.classList.add('js');
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('active') })
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
 </body>
 </html>
